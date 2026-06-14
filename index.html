@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova Landing Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+/* Navbar */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:rgba(15,23,42,0.8);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+}
+
+.nav-links li{
+    margin-left:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+.menu{
+    display:none;
+    font-size:30px;
+    cursor:pointer;
+}
+
+/* Hero */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    overflow:hidden;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:30px;
+}
+
+.btn{
+    background:#38bdf8;
+    padding:15px 30px;
+    border-radius:30px;
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+/* Sections */
+section{
+    padding:100px 10%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:40px;
+}
+
+/* About */
+.about{
+    text-align:center;
+    line-height:1.8;
+}
+
+/* Services */
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.card{
+    width:300px;
+    background:white;
+    color:#0f172a;
+    padding:25px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+#serviceInfo{
+    margin-top:30px;
+    background:white;
+    color:black;
+    padding:25px;
+    border-radius:15px;
+    display:none;
+}
+
+/* Contact */
+.contact-form{
+    max-width:600px;
+    margin:auto;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+}
+
+.contact-form button{
+    width:100%;
+    padding:15px;
+    background:#38bdf8;
+    border:none;
+    color:white;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.contact-form button:hover{
+    background:#0284c7;
+}
+
+#successMessage{
+    text-align:center;
+    margin-top:15px;
+    color:#4ade80;
+    font-size:18px;
+}
+/* FAQ */
+
+.faq-item{
+background:white;
+color:black;
+padding:20px;
+margin:15px 0;
+border-radius:10px;
+cursor:pointer;
+}
+
+.faq-item h3{
+margin-bottom:10px;
+}
+/* Statistics Section */
+
+#stats{
+    padding:100px 10%;
+    text-align:center;
+}
+
+.stats-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:30px;
+    margin-top:40px;
+}
+
+.stat-box{
+    width:250px;
+    background:white;
+    color:#0f172a;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    transition:0.4s;
+}
+
+.stat-box:hover{
+    transform:translateY(-10px);
+}
+
+.stat-box h1{
+    font-size:48px;
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.stat-box p{
+    font-size:18px;
+    font-weight:600;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:30px;
+    background:#020617;
+}
+.view-btn{
+    display:block;
+    margin:20px auto;
+    padding:12px 20px;
+    border:none;
+    background:#38bdf8;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.view-btn:hover{
+    background:#0284c7;
+}
+
+#dataTable{
+    width:90%;
+    margin:20px auto;
+    background:white;
+    color:black;
+    border-collapse:collapse;
+}
+
+#dataTable th,
+#dataTable td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+#dataTable th{
+    background:#38bdf8;
+    color:white;
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    .menu{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:70px;
+        right:20px;
+        flex-direction:column;
+        background:#1e293b;
+        padding:20px;
+        border-radius:10px;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .nav-links li{
+        margin:10px 0;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">TechNova</div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <h1>Build Your Digital Future</h1>
+    <p>Modern Web Solutions For Growing Businesses</p>
+    <a href="#about" class="btn">Explore More</a>
+</section>
+
+<!-- About -->
+<section id="about">
+    <h2 class="section-title">About Us</h2>
+
+    <div class="about">
+        <p>
+            TechNova is a modern web development company dedicated to
+            building high-quality websites and web applications.
+            Our mission is to help businesses establish a strong online
+            presence through innovative design and cutting-edge technology.
+        </p>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+
+    <h2 class="section-title">Our Services</h2>
+
+    <div class="cards">
+
+        <div class="card" onclick="showService('design')">
+            <h3>🎨 Web Design</h3>
+            <p>Click to view details</p>
+        </div>
+
+        <div class="card" onclick="showService('frontend')">
+            <h3>💻 Frontend Development</h3>
+            <p>Click to view details</p>
+        </div>
+
+        <div class="card" onclick="showService('maintenance')">
+            <h3>🛠 Website Maintenance</h3>
+            <p>Click to view details</p>
+        </div>
+
+    </div>
+
+    <div id="serviceInfo"></div>
+
+</section>
+<section id="stats" class="reveal">
+
+    <h2 class="section-title">Our Achievements</h2>
+
+    <div class="stats-container">
+
+        <div class="stat-box">
+            <h1 class="counter" data-target="100">0</h1>
+            <p>Happy Clients</p>
+        </div>
+
+        <div class="stat-box">
+            <h1 class="counter" data-target="250">0</h1>
+            <p>Projects Completed</p>
+        </div>
+
+        <div class="stat-box">
+            <h1 class="counter" data-target="5">0</h1>
+            <p>Years Experience</p>
+        </div>
+
+        <div class="stat-box">
+            <h1 class="counter" data-target="24">0</h1>
+            <p>Support Hours</p>
+        </div>
+
+    </div>
+
+</section>
+<section id="testimonials">
+
+<h2 class="section-title">
+Client Testimonials
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Ramesh Kumar</h3>
+<p>
+"Excellent service and modern website design.
+Highly recommended."
+</p>
+</div>
+
+<div class="card">
+<h3>Priya Sharma</h3>
+<p>
+"The team delivered the project on time
+with outstanding quality."
+</p>
+</div>
+
+<div class="card">
+<h3>Rahul Verma</h3>
+<p>
+"Professional development and amazing support."
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- Contact -->
+<section id="contact">
+
+    <h2 class="section-title">Contact Us</h2>
+
+    <form class="contact-form" id="contactForm">
+
+        <input
+        type="text"
+        id="name"
+        placeholder="Enter Your Name"
+        required>
+
+        <input
+        type="email"
+        id="email"
+        placeholder="Enter Your Email"
+        required>
+
+        <textarea
+        rows="5"
+        id="message"
+        placeholder="Enter Your Message"
+        required></textarea>
+
+        <button type="submit">
+            Send Message
+        </button>
+
+    </form>
+
+    <p id="successMessage"></p>
+    <button onclick="toggleTable()" class="view-btn">
+    View Submitted Details
+</button>
+
+<div id="tableContainer" style="display:none;">
+
+    <table id="dataTable">
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+
+        <tbody id="tableBody">
+        </tbody>
+
+    </table>
+
+</div>
+
+</section>
+
+<footer>
+    <p>© 2026 TechNova Landing Page | All Rights Reserved</p>
+    <a href="https://github.com/gerikikarthik">GitHub</a>
+<a href="https://www.linkedin.com/in/geriki-karthik-8b17b7372?utm_source=share_via&utm_content=profile&utm_medium=member_android">LinkedIn</a>
+</footer>
+
+<script>
+
+// Mobile Menu
+function toggleMenu(){
+    document.getElementById("navLinks")
+    .classList.toggle("active");
+}
+
+// Services
+function showService(type){
+
+    const box =
+    document.getElementById("serviceInfo");
+
+    box.style.display="block";
+
+    if(type==="design"){
+        box.innerHTML=`
+        <h3>🎨 Web Design</h3>
+        <p>
+        We create responsive, visually appealing and
+        user-friendly website designs that work perfectly
+        on desktop, tablet and mobile devices.
+        </p>`;
+    }
+
+    else if(type==="frontend"){
+        box.innerHTML=`
+        <h3>💻 Frontend Development</h3>
+        <p>
+        We develop modern websites using HTML, CSS and
+        JavaScript with fast performance, animations and
+        responsive layouts.
+        </p>`;
+    }
+
+    else{
+        box.innerHTML=`
+        <h3>🛠 Website Maintenance</h3>
+        <p>
+        We provide website monitoring, updates, security
+        improvements, backups and technical support to
+        ensure smooth operation.
+        </p>`;
+    }
+}
+function toggleFaq(id){
+
+const faq =
+document.getElementById("faq"+id);
+
+if(faq.style.display==="block"){
+faq.style.display="none";
+}
+else{
+faq.style.display="block";
+}
+}
+
+// Contact Form
+document
+.getElementById("contactForm")
+.addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const name =
+    document.getElementById("name").value;
+
+    const email =
+    document.getElementById("email").value;
+
+    const message =
+    document.getElementById("message").value;
+
+    const table =
+    document.getElementById("tableBody");
+
+    table.innerHTML += `
+    <tr>
+        <td>${name}</td>
+        <td>${email}</td>
+        <td>${message}</td>
+    </tr>
+    `;
+
+    document
+    .getElementById("successMessage")
+    .innerHTML =
+    "✅ Message Saved Successfully";
+
+    this.reset();
+
+});
+const counters = document.querySelectorAll(".counter");
+
+const startCounters = () => {
+
+    counters.forEach(counter => {
+
+        const target = +counter.dataset.target;
+
+        let count = 0;
+
+        const updateCounter = () => {
+
+            if(count < target){
+
+                count++;
+
+                counter.innerText = count;
+
+                setTimeout(updateCounter,20);
+
+            }else{
+
+                counter.innerText = target + "+";
+
+            }
+        };
+
+        updateCounter();
+
+    });
+
+};
+
+const statsSection =
+document.getElementById("stats");
+
+window.addEventListener("scroll",()=>{
+
+    const pos =
+    statsSection.getBoundingClientRect().top;
+
+    if(pos < window.innerHeight - 100){
+
+        startCounters();
+
+    }
+
+});
+function toggleTable(){
+
+    const table =
+    document.getElementById("tableContainer");
+
+    if(table.style.display==="none"){
+
+        table.style.display="block";
+
+    }else{
+
+        table.style.display="none";
+
+    }
+}
+
+</script>
+
+</body>
+</html>
